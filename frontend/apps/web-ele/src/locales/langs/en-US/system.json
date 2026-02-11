@@ -44,6 +44,7 @@
     "title": "Role Management",
     "list": "Role List",
     "name": "Role",
+    "roleCode": "Role Code",
     "roleName": "Role Name",
     "id": "Role ID",
     "status": "Status",

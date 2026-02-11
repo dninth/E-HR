@@ -6,10 +6,10 @@ import { computed, nextTick, ref } from 'vue';
 import { useVbenDrawer } from '@vben/common-ui';
 
 import { useVbenForm } from '#/adapter/form';
-import { createUser, updateUser } from '#/api/system/user';
+import { createUser, getUserRoleOptions, updateUser } from '#/api/system/user';
 import { $t } from '#/locales';
 
-import { useFormSchema } from '../data';
+import { type RoleOption, useFormSchema } from '../data';
 
 const emit = defineEmits<{
   success: [];
@@ -17,8 +17,11 @@ const emit = defineEmits<{
 
 const formData = ref<SystemUserApi.SystemUser>();
 
+const roleOptions = ref<RoleOption[]>([]);
+const loadingRoleOptions = ref(false);
+
 const [Form, formApi] = useVbenForm({
-  schema: useFormSchema(),
+  schema: useFormSchema([]),
   showDefaultActions: false,
 });
 
@@ -31,12 +34,31 @@ const [Drawer, drawerApi] = useVbenDrawer({
     formApi.resetForm();
     formData.value = data || undefined;
 
+    await loadRoleOptions();
+
     await nextTick();
     if (data) {
       formApi.setValues(data);
     }
   },
 });
+
+async function loadRoleOptions() {
+  loadingRoleOptions.value = true;
+  try {
+    const roles = await getUserRoleOptions();
+    roleOptions.value = (roles ?? []).map((r) => ({
+      label: r.name,
+      value: r.id,
+    }));
+  } catch {
+    // 错误提示交给 requestClient；这里仅保证 schema 可继续渲染
+    roleOptions.value = [];
+  } finally {
+    loadingRoleOptions.value = false;
+    formApi.setState({ schema: useFormSchema(roleOptions.value) });
+  }
+}
 
 async function onSubmit() {
   const { valid } = await formApi.validate();

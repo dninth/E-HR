@@ -5,7 +5,6 @@ import { $t } from '#/locales';
 const routes: RouteRecordRaw[] = [
   {
     meta: {
-      authority: ['admin', 'super'],
       icon: 'ion:settings-outline',
       order: 9997,
       title: $t('system.title'),

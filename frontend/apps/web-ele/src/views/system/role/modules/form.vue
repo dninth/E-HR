@@ -38,6 +38,7 @@ const [Drawer, drawerApi] = useVbenDrawer({
     formApi.resetForm();
 
     formData.value = data || undefined;
+    formApi.setState({ schema: useFormSchema({ disableCode: !!data?.id }) });
 
     if (permissions.value.length === 0) {
       await loadPermissions();

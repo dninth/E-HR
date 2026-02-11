@@ -4,8 +4,19 @@ import type { SystemRoleApi } from '#/api/system/role';
 
 import { $t } from '#/locales';
 
-export function useFormSchema(): VbenFormSchema[] {
+export function useFormSchema(options: { disableCode?: boolean } = {}): VbenFormSchema[] {
+  const disableCode = !!options.disableCode;
   return [
+    {
+      component: 'Input',
+      componentProps: {
+        disabled: disableCode,
+        placeholder: '例如：admin角色可用 admin；建议仅英文/数字/_/:/-',
+      },
+      fieldName: 'code',
+      label: $t('system.role.roleCode'),
+      rules: 'required',
+    },
     {
       component: 'Input',
       fieldName: 'name',
@@ -86,6 +97,11 @@ export function useColumns<T = SystemRoleApi.SystemRole>(
 ): VxeTableGridOptions['columns'] {
   return [
     {
+      field: 'code',
+      title: $t('system.role.roleCode'),
+      width: 200,
+    },
+    {
       field: 'name',
       title: $t('system.role.roleName'),
       width: 200,
@@ -118,6 +134,10 @@ export function useColumns<T = SystemRoleApi.SystemRole>(
     },
     {
       field: 'createTime',
+      formatter: ({ cellValue }) => {
+        // 后端已按约定返回 YYYY-MM-DD HH:mm:ss，前端直接展示避免解析差异。
+        return cellValue == null ? '' : String(cellValue);
+      },
       title: $t('system.role.createTime'),
       width: 200,
     },

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.ehr.mapper.SysMenuMapper">
+    <sql id="BaseColumns">
+        id, pid, name, path, type, component, redirect, auth_code, meta_json, status, create_time, update_time
+    </sql>
+
+    <select id="selectById" resultType="com.ehr.domain.SysMenu">
+        SELECT <include refid="BaseColumns"/>
+        FROM sys_menu
+        WHERE id = #{id}
+    </select>
+
+    <select id="selectAll" resultType="com.ehr.domain.SysMenu">
+        SELECT <include refid="BaseColumns"/>
+        FROM sys_menu
+        ORDER BY id ASC
+    </select>
+
+    <select id="selectByPid" resultType="com.ehr.domain.SysMenu">
+        SELECT <include refid="BaseColumns"/>
+        FROM sys_menu
+        WHERE pid = #{pid}
+        ORDER BY id ASC
+    </select>
+
+    <insert id="insert" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO sys_menu
+        (pid, name, path, type, component, redirect, auth_code, meta_json, status, create_time, update_time)
+        VALUES
+        (#{pid}, #{name}, #{path}, #{type}, #{component}, #{redirect}, #{authCode}, #{metaJson}, #{status}, #{createTime}, #{updateTime})
+    </insert>
+
+    <update id="update">
+        UPDATE sys_menu
+        SET
+          pid = #{pid},
+          name = #{name},
+          path = #{path},
+          type = #{type},
+          component = #{component},
+          redirect = #{redirect},
+          meta_json = #{metaJson},
+          status = #{status},
+          update_time = #{updateTime}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM sys_menu WHERE id = #{id}
+    </delete>
+</mapper>

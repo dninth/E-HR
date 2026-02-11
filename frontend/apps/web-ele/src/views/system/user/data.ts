@@ -4,13 +4,12 @@ import type { SystemUserApi } from '#/api/system/user';
 
 import { $t } from '#/locales';
 
-const ROLE_OPTIONS = [
-  { label: 'super', value: 'super' },
-  { label: 'admin', value: 'admin' },
-  { label: 'user', value: 'user' },
-];
+export interface RoleOption {
+  label: string;
+  value: number | string;
+}
 
-export function useFormSchema(): VbenFormSchema[] {
+export function useFormSchema(roleOptions: RoleOption[] = []): VbenFormSchema[] {
   return [
     {
       component: 'Input',
@@ -33,14 +32,14 @@ export function useFormSchema(): VbenFormSchema[] {
       // 角色支持多选下拉框
       component: 'Select',
       componentProps: {
-        options: ROLE_OPTIONS,
+        options: roleOptions,
         clearable: true,
         collapseTags: true,
         filterable: true,
         multiple: true,
       },
       defaultValue: [],
-      fieldName: 'roles',
+      fieldName: 'roleIds',
       label: $t('system.user.roles'),
     },
     {
@@ -149,6 +148,10 @@ export function useColumns<T = SystemUserApi.SystemUser>(
     },
     {
       field: 'createTime',
+      formatter: ({ cellValue }) => {
+        // 后端已按约定返回 YYYY-MM-DD HH:mm:ss，前端直接展示避免解析差异。
+        return cellValue == null ? '' : String(cellValue);
+      },
       title: $t('system.user.createTime'),
       width: 200,
     },

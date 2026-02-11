@@ -1,0 +1,15 @@
+spring:
+  main:
+    web-application-type: none
+  datasource:
+    # init profile 需要能在“数据库还不存在”的情况下连接到 MySQL server
+    # 因此这里不指定具体库名，建库/建表由 init-mysql.sql 完成。
+    url: jdbc:mysql://localhost:3306/?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true&characterEncoding=utf8
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  sql:
+    init:
+      # 仅用于首次初始化（建表 + 演示数据）。初始化完成后，建议用默认配置启动（mode=never）。
+      mode: always
+      schema-locations: classpath:init-mysql.sql

@@ -1,0 +1,52 @@
+server:
+  port: 5320
+  servlet:
+    context-path: /api
+
+spring:
+  application:
+    name: ehr-backend
+  datasource:
+    url: jdbc:mysql://localhost:3306/ehr?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true&characterEncoding=utf8
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password: 123456
+  sql:
+    init:
+      # 默认不做任何初始化：所有数据从 MySQL 读取，避免服务重启覆盖页面改动的数据。
+      # 首次初始化请参考 README（手工执行 schema.sql/data-mysql.sql，或使用 init profile）。
+      mode: never
+  flyway:
+    # 默认禁用：避免 dev 启动时自动修改数据库；生产请启用 prod profile。
+    enabled: false
+
+mybatis:
+  mapper-locations: classpath*:mapper/*.xml
+  configuration:
+    map-underscore-to-camel-case: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+ehr:
+  web:
+    request:
+      # 仅当反向代理已正确清洗并设置 X-Forwarded-For/X-Real-IP 时启用；否则客户端可伪造头部导致审计/限流失真。
+      trust-forwarded-headers: false
+  security:
+    jwt:
+      # 建议通过环境变量 EHR_JWT_SECRET 注入（至少 32 bytes）
+      secret: ${EHR_JWT_SECRET:change-me-change-me-change-me-change-me}
+      issuer: ehr
+      access-token-ttl: 15m
+      authorities-claim: auth
+    refresh:
+      ttl: 7d
+      cookie-name: ehr_refresh_token
+      cookie-path: /api
+      # 本机开发 HTTP 用 false；生产 HTTPS 建议 true
+      cookie-secure: false
+      cookie-same-site: Lax

@@ -1,0 +1,11 @@
+spring:
+  datasource:
+    url: jdbc:mysql://localhost:3306/ehr?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&connectionTimeZone=UTC&forceConnectionTimeZoneToSession=true&characterEncoding=utf8
+    username: root
+    password: 123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  sql:
+    init:
+      # 默认不自动初始化，避免覆盖数据库中已有数据（例如菜单管理页面改动）。
+      # 如需首次初始化，可启用 init profile 或手工执行 SQL。
+      mode: never

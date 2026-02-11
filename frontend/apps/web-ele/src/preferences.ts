@@ -11,6 +11,10 @@ export const overridesPreferences = defineOverridesPreferences({
     name: 'LGF',
     defaultHomePath: '/workspace',
     authPageLayout: 'panel-center',
+    // 左侧菜单/动态路由由后端 /menu/all 下发
+    accessMode: 'backend',
+    // 启用 refresh token 标准流程：401 时自动调用 /auth/refresh 获取新 accessToken
+    enableRefreshToken: true,
   },
   theme: {
     mode: 'light',

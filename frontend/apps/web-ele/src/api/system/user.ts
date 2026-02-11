@@ -3,12 +3,18 @@ import type { Recordable } from '@vben/types';
 import { requestClient } from '#/api/request';
 
 export namespace SystemUserApi {
+  export interface RoleOption {
+    id: number | string;
+    name: string;
+  }
+
   export interface SystemUser {
     [key: string]: any;
     createTime?: string;
     email?: string;
     homePath?: string;
     id: number | string;
+    roleIds?: Array<number | string>;
     realName: string;
     remark?: string;
     roles: string[];
@@ -19,7 +25,7 @@ export namespace SystemUserApi {
   export type UserUpsertPayload = Partial<
     Pick<SystemUser, 'createTime' | 'homePath' | 'remark' | 'status'>
   > &
-    Pick<SystemUser, 'email' | 'realName' | 'roles' | 'username'>;
+    Pick<SystemUser, 'email' | 'realName' | 'roleIds' | 'username'>;
 }
 
 /**
@@ -30,6 +36,15 @@ export async function getUserList(params: Recordable<any>) {
     items: SystemUserApi.SystemUser[];
     total: number;
   }>('/system/user/list', { params });
+}
+
+/**
+ * 获取角色选项（用于用户表单角色下拉框）
+ */
+export async function getUserRoleOptions() {
+  return requestClient.get<SystemUserApi.RoleOption[]>(
+    '/system/user/role/options',
+  );
 }
 
 /**

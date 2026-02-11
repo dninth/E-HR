@@ -7,6 +7,8 @@ export namespace SystemRoleApi {
     [key: string]: any;
     createTime?: string;
     id: number | string;
+    /** 不可变角色编码（用于鉴权/标识），允许 name 修改不影响授权 */
+    code: string;
     name: string;
     permissions: Array<number | string>;
     remark?: string;
@@ -16,7 +18,7 @@ export namespace SystemRoleApi {
   export type RoleUpsertPayload = Partial<
     Pick<SystemRole, 'createTime' | 'permissions' | 'remark' | 'status'>
   > &
-    Pick<SystemRole, 'name'>;
+    Pick<SystemRole, 'code' | 'name'>;
 }
 
 /**

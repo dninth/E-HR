@@ -1,0 +1,26 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:ehr;MODE=MySQL;DB_CLOSE_DELAY=-1;DATABASE_TO_LOWER=TRUE;CASE_INSENSITIVE_IDENTIFIERS=TRUE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: false
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql
+      data-locations: classpath:data-h2.sql
+
+ehr:
+  security:
+    bruteforce:
+      # keep tests fast/deterministic
+      enabled: true
+      login:
+        max-failures: 2
+        max-requests-per-ip: 1000
+        max-requests-per-user: 1000
+      refresh:
+        max-requests-per-ip: 1000

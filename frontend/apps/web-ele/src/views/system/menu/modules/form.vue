@@ -232,6 +232,9 @@ const schema: VbenFormSchema[] = [
   },
   {
     component: 'Input',
+    componentProps: {
+      disabled: true,
+    },
     dependencies: {
       rules: (values) => {
         return values.type === 'button' ? 'required' : null;
@@ -475,6 +478,8 @@ async function onSubmit() {
     data.meta = { ...data.meta, iframeSrc: (data as Recordable<any>).linkSrc };
   }
   delete (data as Recordable<any>).linkSrc;
+  // auth_code 作为权限标识由后端/初始化脚本维护，后台不允许编辑，避免误改导致鉴权失效。
+  delete (data as Recordable<any>).authCode;
 
   try {
     const id = formData.value?.id;

@@ -1,0 +1,17 @@
+spring:
+  datasource:
+    # 生产环境：仅通过环境变量注入，避免把敏感信息写入仓库/镜像。
+    url: ${EHR_DB_URL}
+    username: ${EHR_DB_USERNAME}
+    password: ${EHR_DB_PASSWORD}
+  flyway:
+    enabled: true
+
+ehr:
+  security:
+    jwt:
+      # 生产环境必须显式提供（至少 32 bytes）。
+      secret: ${EHR_JWT_SECRET}
+    refresh:
+      # 生产 HTTPS 环境建议开启 secure cookie
+      cookie-secure: true
